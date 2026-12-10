@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When Cleaner Electricity Still Means More Fossil Power</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/d3.v7.min.js" defer></script>
+    <script src="js/charts.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>When Cleaner Electricity Still Means More Fossil Power</h1>
+        <p class="lede">
+          A headline says a country's electricity got cleaner. Did it burn less
+          fossil fuel? Not necessarily. Clean electricity can take a larger
+          share while fossil power grows.
+        </p>
+        <div class="intro">
+          <p>
+            The reason is simple arithmetic:
+            <strong>fossil generation = total generation − clean generation</strong>.
+            When demand grows faster than clean supply, fossil generation grows
+            too, even as its share shrinks. Türkiye shows this. From 2000 to 2024
+            its clean share rose from 25% to 46%, but total generation nearly
+            tripled, so fossil generation doubled, from 93 to 186 TWh.
+          </p>
+          <p>
+            This matters because the climate responds to the amount of fossil
+            fuel burned, not its share. This explainer is for readers of energy
+            news who see "record clean share" headlines and want to know whether
+            fossil power actually fell. It covers eight countries from 2000 to
+            2024.
+          </p>
+        </div>
+        <ol class="steps">
+          <li><strong>Pick a year</strong> with the slider to compare it with 2000.</li>
+          <li><strong>Pick a country</strong> by clicking its dot or using the menu.</li>
+          <li><strong>Read the story</strong> below, then check its generation history and break-even share.</li>
+        </ol>
+      </header>
+
+      <div class="controls">
+        <div class="year-control">
+          <label for="year"
+            >Compare 2000 with
+            <output id="year-value" for="year">2024</output></label
+          >
+          <input
+            id="year"
+            type="range"
+            min="2001"
+            max="2024"
+            value="2024"
+            disabled
+          />
+        </div>
+        <div>
+          <label for="country">Country to explore</label>
+          <select id="country" disabled></select>
+        </div>
+      </div>
+      <p id="status" role="status">Loading electricity data…</p>
+      <noscript
+        ><p>Enable JavaScript to use the interactive charts.</p></noscript
+      >
+
+      <div class="charts" id="charts" hidden>
+        <section class="story" aria-labelledby="story-title" aria-live="polite">
+          <h2 id="story-title">What happened in Türkiye</h2>
+          <p id="story-change"></p>
+          <p id="story-note"></p>
+        </section>
+
+        <figure aria-labelledby="overview-title">
+          <h2 id="overview-title">How countries changed since 2000</h2>
+          <p class="chart-note">
+            Each dot is a country. Dots in the shaded corner gained clean share
+            yet generated more fossil electricity. Click a dot to explore it.
+          </p>
+          <div id="overview"></div>
+          <figcaption id="point-detail"></figcaption>
+        </figure>
+
+        <figure aria-labelledby="history-title">
+          <h2 id="history-title">
+            Electricity generation in <span id="history-country">Türkiye</span>
+          </h2>
+          <p class="chart-note">
+            Clean includes renewables and nuclear. The top edge is total
+            generation. The white line marks fossil generation in 2000, and the
+            black dashed line marks the comparison year.
+          </p>
+          <div class="legend">
+            <span class="clean">Clean</span><span class="fossil">Fossil</span>
+          </div>
+          <div id="history"></div>
+          <figcaption id="history-detail" aria-live="polite"></figcaption>
+        </figure>
+
+        <figure class="break-even" aria-labelledby="break-even-title">
+          <h2 id="break-even-title">
+            Break-even clean share in <span id="break-even-country">Türkiye</span>
+          </h2>
+          <p class="chart-note">
+            How clean would the mix have needed to be to keep fossil generation
+            at its 2000 level, given the selected year's total generation? If
+            the green bar stops short of the marker, fossil generation grew.
+          </p>
+          <div class="share-scale" aria-hidden="true">
+            <div class="share-track">
+              <div id="observed-bar" class="observed-bar"></div>
+              <div id="break-even-marker" class="break-even-marker"></div>
+            </div>
+            <div class="share-ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <div class="legend share-legend">
+            <span class="clean">Observed <strong id="observed-share"></strong></span>
+            <span class="fossil">Break-even <strong id="break-even-share"></strong></span>
+          </div>
+          <figcaption id="break-even-detail" aria-live="polite"></figcaption>
+        </figure>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">What the eight countries show, 2000 to 2024</h2>
+        <ul>
+          <li>
+            <strong>Cleaner mix, more fossil power:</strong> Türkiye and South
+            Africa. Their clean shares rose, but clean supply covered only part
+            of their growth in demand, so fossil generation still grew.
+          </li>
+          <li>
+            <strong>Cleaner mix, less fossil power:</strong> Australia, Germany,
+            the United Kingdom and the United States. Germany and the UK also
+            generated less electricity in total, which deepened their cuts.
+          </li>
+          <li>
+            <strong>No cleaner mix, more fossil power:</strong> Brazil and
+            Mexico. Brazil's mix stayed about 90% clean, yet its fossil
+            generation more than doubled as demand grew.
+          </li>
+        </ul>
+        <p>
+          A rising clean share means less fossil power only when clean supply
+          grows faster than demand. To judge progress, check the amount of
+          fossil generation, not just the share.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Data from
+          <a href="https://ember-energy.org/data/yearly-electricity-data/"
+            >Ember Yearly Electricity Data</a
+          >
+          (CC BY 4.0). Built with <a href="https://d3js.org/">D3.js</a> (ISC
+          license). Team members Varun Kota and Anish Chidella.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

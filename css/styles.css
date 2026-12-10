@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  color: #222;
+  background: #fff;
+  font: 16px/1.55 system-ui, sans-serif;
+  --muted: #555;
+  --line: #d9d9d9;
+  --clean: #12796d;
+  --fossil: #ac582c;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; max-width: 23ch; }
+h2 { font-size: 1.2rem; line-height: 1.25; }
+header p { max-width: 66ch; margin-top: .8rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .9rem 2rem; margin: 1.5rem 0 1rem; }
+.controls label { display: block; font-weight: 650; margin-bottom: .25rem; }
+.year-control { width: min(100%, 18rem); }
+input { width: 100%; min-height: 2.25rem; margin: 0; display: block; accent-color: #333; }
+select { min-height: 2.25rem; padding: .25rem .55rem; border: 1px solid #767676; border-radius: 0; background: white; color: inherit; font: inherit; }
+:focus-visible { outline: 2px solid #222; outline-offset: 3px; }
+.charts { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[hidden] { display: none; }
+figure { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: white; }
+.lede { font-size: 1.15rem; color: #222; }
+.intro { display: grid; gap: .6rem; max-width: 66ch; margin-top: .8rem; }
+.intro p { margin: 0; color: var(--muted); }
+.steps { display: grid; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: step; font-size: .95rem; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; margin-right: .4em; border-radius: 50%; background: #222; color: white; font-size: .8em; font-weight: 700; }
+figure h2 { margin-bottom: .3rem; }
+.chart-note { margin-bottom: .5rem; color: var(--muted); font-size: .9rem; }
+.story { grid-column: 1 / -1; padding: 1rem 1.25rem; border-left: 4px solid var(--clean); background: #f3f8f6; }
+.story p { max-width: 80ch; margin-top: .4rem; }
+.story #story-note { color: var(--muted); }
+.takeaways { max-width: 75ch; margin-top: 2rem; }
+.takeaways ul { margin: .6rem 0; padding-left: 1.2rem; }
+.takeaways li { margin-bottom: .4rem; }
+.quadrant-label { font-size: 11px; font-weight: 650; fill: #2f6b59; }
+.quadrant-label.muted { fill: var(--muted); font-weight: 400; }
+.dot-label { font-size: 11px; fill: #444; pointer-events: none; paint-order: stroke; stroke: white; stroke-width: 3px; }
+.dot-label.selected { font-weight: 700; fill: #222; }
+.reference-label { font-size: 11px; fill: #222; paint-order: stroke; stroke: white; stroke-width: 3px; }
+.legend { display: flex; gap: 1rem; font-size: .85rem; }
+.legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .35em; background: var(--swatch); }
+.clean { --swatch: var(--clean); }
+.fossil { --swatch: var(--fossil); }
+svg { display: block; width: 100%; }
+.axis-label { font-size: 12px; fill: #222; }
+.axis { color: var(--muted); }
+.grid { color: var(--line); }
+.dot { cursor: pointer; }
+.dot:hover, .dot:focus { stroke: #222; stroke-width: 3; }
+figcaption { min-height: 3em; margin-top: .35rem; font-size: .9rem; }
+footer { max-width: 75ch; color: var(--muted); font-size: .9rem; margin-top: 1.2rem; }
+a { color: inherit; }
+
+.break-even { grid-column: 1 / -1; }
+.share-scale { max-width: 42rem; margin: 1rem 0 .65rem; }
+.share-track { position: relative; height: 1.1rem; background: #ededed; }
+.observed-bar { height: 100%; background: var(--clean); }
+.break-even-marker {
+  position: absolute;
+  inset-block: -.25rem;
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--fossil);
+}
+.share-ticks { display: flex; justify-content: space-between; margin-top: .4rem; color: var(--muted); font-size: .8rem; }
+.share-legend { flex-wrap: wrap; gap: .25rem 1rem; }
+.share-legend .fossil::before { width: 3px; }
+.break-even figcaption { min-height: 0; }
+
+@media (max-width: 760px) {
+  main { padding: 1.5rem .75rem; }
+  .charts { grid-template-columns: minmax(0, 1fr); }
+  figure { padding: .75rem; }
+}
